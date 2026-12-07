@@ -33,11 +33,11 @@ describe("Public VitaSave Landing Page (/) & Navigation", () => {
     const fullText = container.textContent || "";
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Healthcare shouldn't feel like a financial emergency or a game of telephone\./i,
+      /Healthcare shouldn't feel like a financial emergency\./i,
     );
 
     const eyebrow = screen.getByText(
-      /Organized healthcare for patients and the providers who care for them/i,
+      /Organized healthcare for patients and providers/i,
     );
     expect(eyebrow).not.toHaveClass("rounded-full");
 
