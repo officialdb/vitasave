@@ -2,15 +2,17 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
+import { VitaSaveLogo } from "@/components/brand/VitaSaveLogo";
+
 export function PublicFooter() {
   return (
     <footer className="border-t border-[#e2e4f0] bg-[#f3f3fa] px-4 py-10 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
-          <Link href="/" className="text-base font-bold text-[#0030a0]">
-            VitaSave
+          <Link href="/" className="group inline-flex items-center rounded-lg py-0.5">
+            <VitaSaveLogo size="sm" />
           </Link>
-          <p className="mt-1 max-w-md text-xs leading-relaxed text-[#434655]">
+          <p className="mt-2 max-w-md text-xs leading-relaxed text-[#434655]">
             Planned healthcare savings, connected care, and transparent billing.
           </p>
         </div>

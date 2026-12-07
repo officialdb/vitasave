@@ -1,0 +1,19 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vs-favicon-shield" x1="6" y1="3" x2="34" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#144ce0" />
+      <stop offset="52%" stop-color="#0030a0" />
+      <stop offset="100%" stop-color="#002175" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M 20 2.5 C 25.5 2.5 30.8 4.0 34.2 6.0 C 35.1 6.5 35.5 7.4 35.5 8.4 L 35.5 18.2 C 35.5 27.4 29.0 34.4 20 37.5 C 11.0 34.4 4.5 27.4 4.5 18.2 L 4.5 8.4 C 4.5 7.4 4.9 6.5 5.8 6.0 C 9.2 4.0 14.5 2.5 20 2.5 Z"
+    fill="url(#vs-favicon-shield)"
+  />
+  <path
+    d="M 10.6 15.8 Q 10.13 15.0 11.1 15.0 L 13.6 15.0 Q 14.39 15.0 14.8 15.7 L 20 24.6 L 25.2 15.7 Q 25.61 15.0 26.4 15.0 L 28.9 15.0 Q 29.87 15.0 29.4 15.8 L 20.52 30.8 Q 20 31.68 19.48 30.8 Z"
+    fill="#ffffff"
+  />
+  <rect x="18.6" y="7.4" width="2.8" height="8.8" rx="1" fill="#c7f32c" />
+  <rect x="15.6" y="10.4" width="8.8" height="2.8" rx="1" fill="#c7f32c" />
+</svg>
