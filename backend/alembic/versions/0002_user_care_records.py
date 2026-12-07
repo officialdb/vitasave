@@ -51,7 +51,7 @@ def upgrade() -> None:
         sa.Column("result_title", sa.String(length=255), nullable=True),
         sa.Column("result_summary", sa.Text(), nullable=True),
         sa.Column("recommended_action", sa.Text(), nullable=True),
-        sa.Column("consent_given", sa.Boolean(), nullable=False, server_default=sa.text("0")),
+        sa.Column("consent_given", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column("started_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("facility_name", sa.String(length=255), nullable=True),

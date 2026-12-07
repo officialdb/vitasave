@@ -3,11 +3,15 @@ from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
 
+database_url = settings.sqlalchemy_database_url
 engine_kwargs: dict[str, object] = {"future": True}
-if settings.database_url.startswith("sqlite"):
+if database_url.startswith("sqlite"):
     engine_kwargs["connect_args"] = {"check_same_thread": False}
+else:
+    engine_kwargs["pool_pre_ping"] = True
+    engine_kwargs["pool_recycle"] = 300
 
-engine = create_engine(settings.database_url, **engine_kwargs)
+engine = create_engine(database_url, **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, expire_on_commit=False)
 
 

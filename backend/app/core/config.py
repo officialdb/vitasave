@@ -24,7 +24,16 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 30
     database_url: str = Field(default_factory=default_database_url)
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=(BACKEND_DIR / ".env", ".env"), env_file_encoding="utf-8")
+
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        """Return a SQLAlchemy URL configured with the psycopg v3 driver for PostgreSQL."""
+        if self.database_url.startswith("postgres://"):
+            return "postgresql+psycopg://" + self.database_url.removeprefix("postgres://")
+        if self.database_url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + self.database_url.removeprefix("postgresql://")
+        return self.database_url
 
 
 @lru_cache

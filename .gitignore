@@ -62,3 +62,11 @@ __pycache__/
 .qwen/
 .agents/
 .codex/
+
+# Next.js web platform
+/web/node_modules/
+/web/.next/
+/web/out/
+/web/coverage/
+/web/.env*.local
+/web/next-env.d.ts
