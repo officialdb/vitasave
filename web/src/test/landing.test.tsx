@@ -52,6 +52,19 @@ describe("Public VitaSave Landing Page (/) & Navigation", () => {
     expect(links).toContain("/for-patients");
     expect(links).toContain("/for-providers");
     expect(links).toContain("/faq");
+
+    const brandLinks = screen.getAllByRole("link", { name: /^VitaSave$/i });
+    expect(brandLinks).toHaveLength(2);
+    for (const brandLink of brandLinks) {
+      expect(brandLink).toHaveAttribute("href", "/");
+      expect(brandLink.querySelector("svg")).toBeInTheDocument();
+    }
+
+    const svgGradientIds = Array.from(container.querySelectorAll("linearGradient")).map(
+      (el) => el.getAttribute("id"),
+    );
+    expect(svgGradientIds.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(svgGradientIds).size).toBe(svgGradientIds.length);
   });
 
   it("supports accessible mobile navigation, active route indication, Escape dismissal, and scroll lock cleanup", () => {

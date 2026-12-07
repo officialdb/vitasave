@@ -3,7 +3,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Menu, ShieldPlus, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
+
+import { VitaSaveLogo } from "@/components/brand/VitaSaveLogo";
 
 export interface PublicNavItem {
   label: string;
@@ -133,12 +135,9 @@ export function PublicNavbar() {
           <Link
             href="/"
             onClick={handleNavLinkClick}
-            className="flex shrink-0 items-center gap-2.5 rounded-xl py-1 text-[#0030a0]"
+            className="group flex shrink-0 items-center rounded-xl py-1"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0030a0] text-white shadow-xs">
-              <ShieldPlus className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-xl font-bold tracking-tight">VitaSave</span>
+            <VitaSaveLogo size="md" />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 xl:gap-8 lg:flex">

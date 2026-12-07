@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, LockKeyhole, ShieldAlert, ShieldPlus } from "lucide-react";
+import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
+
+import { VitaSaveMark, VitaSaveWordmark } from "@/components/brand/VitaSaveLogo";
 
 import { InlineAlert } from "@/components/ui/Primitives";
 import { isDevPreviewAvailable } from "@/lib/config";
@@ -76,16 +78,17 @@ export default function AdminLoginPage() {
         </Link>
 
         <div className="rounded-2xl border border-[#434655] bg-white p-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0030a0] text-white">
-              <ShieldPlus className="h-6 w-6" aria-hidden="true" />
-            </span>
+          <div className="flex items-center gap-3.5">
+            <VitaSaveMark className="h-11 w-11 shrink-0" />
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-[#1a1c21]">
-                VitaSave Internal Operations
+              <h1 className="flex flex-wrap items-baseline gap-x-1.5">
+                <VitaSaveWordmark className="text-2xl" />
+                <span className="font-sans text-lg font-bold tracking-tight text-[#1a1c21]">
+                  Internal Operations
+                </span>
               </h1>
               <p className="text-xs font-medium text-[#434655]">
-                Restricted Staff Administration & Compliance
+                Restricted Staff Administration &amp; Compliance
               </p>
             </div>
           </div>

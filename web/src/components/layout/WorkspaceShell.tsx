@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Menu, ShieldPlus, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
+
+import { VitaSaveLogo, VitaSaveMark } from "@/components/brand/VitaSaveLogo";
 
 import { DevPreviewBanner } from "@/components/ui/Primitives";
 import { sessionApi } from "@/lib/api/endpoints";
@@ -74,18 +76,36 @@ export function WorkspaceShell({
     router.refresh();
   }
 
+  const portalSuffix = portalTitle.startsWith("VitaSave ")
+    ? portalTitle.slice("VitaSave ".length)
+    : undefined;
+  const usesVitaSaveBrand = portalTitle === "VitaSave" || Boolean(portalSuffix);
+
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-white">
       <div>
-        <div className="flex h-16 items-center gap-2.5 border-b border-[#c4c5d7]/70 px-5">
-          <Link href={homeHref} className="flex items-center gap-2.5 text-[#0030a0]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0030a0] text-white">
-              <ShieldPlus className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-sm font-bold leading-tight text-[#0030a0]">{portalTitle}</p>
-              <p className="text-[11px] font-medium text-[#434655]">{portalSubtitle}</p>
-            </div>
+        <div className="flex h-16 items-center border-b border-[#c4c5d7]/70 px-5">
+          <Link
+            href={homeHref}
+            aria-label={`${portalTitle}: ${portalSubtitle}`}
+            className="group flex items-center rounded-lg py-0.5"
+          >
+            {usesVitaSaveBrand ? (
+              <VitaSaveLogo
+                size="sm"
+                markClassName="h-8 w-8"
+                suffix={portalSuffix}
+                subtitle={portalSubtitle}
+              />
+            ) : (
+              <span className="flex items-center gap-2.5">
+                <VitaSaveMark className="h-8 w-8 shrink-0" />
+                <span className="flex flex-col">
+                  <span className="text-sm font-bold leading-tight text-[#0030a0]">{portalTitle}</span>
+                  <span className="text-[11px] font-medium text-[#434655]">{portalSubtitle}</span>
+                </span>
+              </span>
+            )}
           </Link>
         </div>
 
