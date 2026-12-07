@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from secrets import token_hex
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -26,15 +26,19 @@ def _get_session_or_404(db: Session, session_id: str, user_id: str) -> CareSessi
 
 
 def _ensure_token(session: CareSession) -> SessionTokenRead:
-    now = datetime.utcnow()
-    if session.token_code is None or session.token_expires_at is None or session.token_expires_at <= now:
+    now = datetime.now(timezone.utc)
+    expires_at = session.token_expires_at
+    if expires_at is not None and expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if session.token_code is None or expires_at is None or expires_at <= now:
         session.token_code = f"VS-{token_hex(2).upper()}"
-        session.token_expires_at = now + timedelta(minutes=5)
-    remaining = max(int((session.token_expires_at - now).total_seconds()), 0)
+        expires_at = now + timedelta(minutes=5)
+        session.token_expires_at = expires_at
+    remaining = max(int((expires_at - now).total_seconds()), 0)
     return SessionTokenRead(
         session_id=session.id,
         token_code=session.token_code,
-        token_expires_at=session.token_expires_at,
+        token_expires_at=expires_at,
         countdown_seconds=remaining,
     )
 

@@ -23,7 +23,7 @@ def _normalize_email(email: str) -> str:
 
 
 def _build_token_pair(db: Session, user: User, request: RegisterRequest | LoginRequest) -> TokenPair:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     refresh_jti = new_token_jti()
     session = AuthSession(
         user_id=user.id,
@@ -112,7 +112,12 @@ def refresh_token(payload: RefreshRequest, db: Session = Depends(get_db)) -> Tok
             AuthSession.revoked_at.is_(None),
         )
     )
-    if session is None or session.expires_at <= datetime.utcnow():
+    if session is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh session expired")
+
+    now = datetime.now(timezone.utc)
+    expires_at = session.expires_at if session.expires_at.tzinfo is not None else session.expires_at.replace(tzinfo=timezone.utc)
+    if expires_at <= now:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh session expired")
 
     user = db.get(User, subject)
@@ -120,7 +125,7 @@ def refresh_token(payload: RefreshRequest, db: Session = Depends(get_db)) -> Tok
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
 
     session.refresh_jti = new_token_jti()
-    session.expires_at = datetime.utcnow() + timedelta(days=settings.refresh_token_expire_days)
+    session.expires_at = now + timedelta(days=settings.refresh_token_expire_days)
     db.flush()
     db.commit()
 
@@ -157,7 +162,7 @@ def logout(payload: LogoutRequest, db: Session = Depends(get_db)) -> dict[str, s
         )
     )
     if session is not None:
-        session.revoked_at = datetime.utcnow()
+        session.revoked_at = datetime.now(timezone.utc)
         db.commit()
 
     return {"message": "logout user"}
@@ -219,7 +224,7 @@ def confirm_password_reset(payload: PasswordResetConfirmRequest, db: Session = D
             AuthSession.revoked_at.is_(None),
         )
     ):
-        session.revoked_at = datetime.utcnow()
+        session.revoked_at = datetime.now(timezone.utc)
 
     db.commit()
     return {"message": "Password has been reset successfully"}

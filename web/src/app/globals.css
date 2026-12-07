@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --vs-surface: #f9f9ff;
+  --vs-surface-card: #ffffff;
+  --vs-surface-low: #f3f3fa;
+  --vs-surface-high: #e8e7ef;
+  --vs-border: #c4c5d7;
+  --vs-text: #1a1c21;
+  --vs-text-muted: #434655;
+  --vs-primary: #0030a0;
+  --vs-primary-container: #0f45cf;
+  --vs-secondary: #516600;
+  --vs-secondary-fixed: #c7f32c;
+  --vs-success-bg: #e8f5e9;
+  --vs-success-text: #2e7d32;
+  --vs-warning-bg: #fff8e1;
+  --vs-warning-text: #e65100;
+  --vs-danger-bg: #fdecea;
+  --vs-danger-text: #ba1a1a;
+  --vs-info-bg: #e6eeff;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--vs-surface);
+  color: var(--vs-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible prominent focus outline across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--vs-primary-container);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vs-scroll-reveal {
+    transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .vs-scroll-reveal[data-reveal="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  .vs-scroll-reveal[data-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
