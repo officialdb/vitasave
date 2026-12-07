@@ -236,15 +236,15 @@ export default function PublicLandingPage() {
 
           <div className="relative mx-auto max-w-4xl text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0030a0]">
-              Organized healthcare for patients and the providers who care for them
+              Organized healthcare for patients and providers
             </p>
 
-            <h1 className="mx-auto mt-4 max-w-4xl font-serif text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-[#1a1c21] sm:text-5xl md:text-[3.5rem]">
-              Healthcare shouldn&apos;t feel like a financial emergency or a game of telephone.
+            <h1 className="mx-auto mt-4 max-w-3xl font-serif text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-[#1a1c21] sm:text-5xl md:text-[3.5rem]">
+              Healthcare shouldn&apos;t feel like a financial emergency.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#434655] sm:text-lg">
-              VitaSave helps families set aside dedicated money for medical care and carry their health history with them, while giving hospitals, clinics, labs, and pharmacies one connected place to care for patients and get paid smoothly.
+              Save ahead for medical visits, carry your health history anywhere, and give clinics, labs, and pharmacies one connected way to care for you.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
@@ -252,7 +252,7 @@ export default function PublicLandingPage() {
                 href="#get-started"
                 className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#0030a0] py-2 pl-6 pr-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f45cf] sm:w-auto"
               >
-                <span>Get Started with VitaSave</span>
+                <span>Get Started</span>
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0030a0] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -261,7 +261,7 @@ export default function PublicLandingPage() {
                 href="/provider/login"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#e2e4f0] bg-white px-6 py-3 text-sm font-semibold text-[#0030a0] transition-colors hover:border-[#0030a0] hover:bg-[#f3f3fa] sm:w-auto"
               >
-                Healthcare Provider Portal
+                Provider Portal
               </Link>
             </div>
           </div>
